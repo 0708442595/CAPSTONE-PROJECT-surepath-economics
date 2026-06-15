@@ -1,0 +1,6 @@
+{
+  "name": "SurePath",
+  "description": "An ECOMOMICS platform enabling skills training, certifications, hyper-local & digital gigs, microbusiness tools, and AI-powered entrepreneurship guidance.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

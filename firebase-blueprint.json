@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Information regarding registered SurePath youth profile credentials and trust statistics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "idNumber": { "type": "string" },
+        "password": { "type": "string" },
+        "avatar": { "type": "string" },
+        "trustScore": { "type": "integer" },
+        "role": { "type": "string" },
+        "badges": { "type": "array" }
+      },
+      "required": ["id", "name", "phone", "password", "avatar", "trustScore"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Trade options, direct fresh crops or seafood for direct-to-consumer sell.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "unit": { "type": "string" },
+        "stock": { "type": "number" },
+        "image": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "sellerAvatar": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "price", "unit", "stock", "sellerName", "sellerPhone"]
+    },
+    "Gig": {
+      "title": "Gig",
+      "description": "Hyperlocal or global digital opportunities listed under the Earn tab.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "client": { "type": "string" },
+        "type": { "type": "string" },
+        "location": { "type": "string" },
+        "pay": { "type": "string" },
+        "description": { "type": "string" },
+        "requirements": { "type": "array" },
+        "spots": { "type": "number" },
+        "tags": { "type": "array" }
+      },
+      "required": ["id", "title", "category", "pay", "description"]
+    },
+    "Grant": {
+      "title": "Grant",
+      "description": "Micro-finance state for youth-driven small business grants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "purpose": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "submittedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "purpose", "amount", "status"]
+    },
+    "MentorBooking": {
+      "title": "MentorBooking",
+      "description": "Youth interactions and schedule logs for co-op professional mentors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "mentorId": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "sessionTime": { "type": "string" },
+        "bookedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "mentorId", "sessionTime"]
+    },
+    "Delivery": {
+      "title": "Delivery",
+      "description": "Escrow transaction tracking status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "buyerPhone": { "type": "string" },
+        "amount": { "type": "number" },
+        "item": { "type": "string" },
+        "status": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "progressBar": { "type": "number" }
+      },
+      "required": ["id", "buyerPhone", "amount", "item", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of registration files and user trust credentials"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "D2C fresh crops and fisheries market trades"
+    },
+    "/gigs/{gigId}": {
+      "schema": "Gig",
+      "description": "Job listings catalog"
+    },
+    "/grants/{grantId}": {
+      "schema": "Grant",
+      "description": "Submissions and evaluation tracking for micro-grants"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "MentorBooking",
+      "description": "Schedules for enterprise professional networks"
+    },
+    "/deliveries/{deliveryId}": {
+      "schema": "Delivery",
+      "description": "Escrow delivery flows and milestones tracking"
+    }
+  }
+}
